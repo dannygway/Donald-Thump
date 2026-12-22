@@ -14,7 +14,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #fade{position:absolute;inset:0;background:#0b1420;opacity:1;pointer-events:none;transition:opacity .7s}
 #bars i{position:absolute;left:0;right:0;height:0;background:#0b1420;transition:height .5s}#bars i:first-child{top:0}#bars i:last-child{bottom:0}.cine #bars i{height:7vh}
-#hud{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}.cine #hud,.casting #pad,.casting #prompt,.casting #marker{opacity:0}.cine #hud *,.casting #hud *{pointer-events:none!important}
+#hud{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}.cine #hud,.casting #pad,.casting #stick,.casting #prompt,.casting #marker{opacity:0}.cine #hud *,.casting #hud *{pointer-events:none!important}
 #vitals{position:absolute;top:calc(12px + var(--t));left:calc(12px + var(--l));display:flex;gap:10px;align-items:flex-start;max-width:calc(100% - 90px)}
 #hpring{position:relative;width:52px;height:52px;flex:none;background:var(--ink);border-radius:50%}#hpring svg{width:52px;height:52px;transform:rotate(-90deg);stroke-width:5;stroke:#34506a}#xparc{stroke:var(--brass);stroke-dasharray:0 100;transition:stroke-dasharray .5s}
 #lvl{position:absolute;inset:0;display:grid;place-items:center;font:700 26px/1 Grenze,serif;padding-bottom:3px}

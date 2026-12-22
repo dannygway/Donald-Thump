@@ -142,7 +142,7 @@ function strike() {
   if (busy || castOpen || p.dead || p.strike > 0 || !S.f.fork || p.dodge > 0) return; const t = aim(); if (t) p.yaw = Math.atan2(t.x - p.x, t.z - p.z); p.combo = p.comboT > 0 ? (p.combo + 1) % 4 : 0; p.comboT = 1.1; p.strike = p.combo === 3 ? .52 : .3; hero.userData.cast = .34; sound.fx('strike', p.combo + (p.combo === 3 ? 2 : 0)); const big = p.combo === 3, v = tip(), a = p.yaw; v.set(p.x + Math.sin(a) * .7 + Math.cos(a) * -.2, p.y + 1.35, p.z + Math.cos(a) * .7);
   shoot({ x: v.x, y: v.y, z: v.z, vx: Math.sin(a) * 24, vy: 0, vz: Math.cos(a) * 24, to: t, sp: 24, dmg: (big ? 15 : 7) * might(), color: big ? '#ffb03c' : '#ffe2a0', size: big ? 1.5 : .95, mine: 1, type: 'strike', big }); burst(v.x, v.y, v.z, '#ffd890', 5, { speed: 2, life: .3 });
 }
-function dodge() { if (busy || castOpen || p.dead || p.dodge > 0 || p.dcd > 0) return; let [mx, mz] = stick(); let a = p.yaw; if (Math.hypot(mx, mz) > .2) a = Math.atan2(mx, mz) + view.yaw + Math.PI; p.dx = Math.sin(a); p.dz = Math.cos(a); p.yaw = a; p.dodge = .38; p.inv = .34; p.dcd = .75; sound.fx('dodge'); burst(p.x, p.y + .4, p.z, '#e8dcc0', 12, { speed: 2, boost: .5 }); }
+function dodge() { if (busy || castOpen || p.dead || p.dodge > 0 || p.dcd > 0) return; let [mx, mz] = stick(); let a = p.yaw; if (Math.hypot(mx, mz) > .2) a = Math.atan2(mx, mz) + view.yaw; p.dx = Math.sin(a); p.dz = Math.cos(a); p.yaw = a; p.dodge = .38; p.inv = .34; p.dcd = .75; sound.fx('dodge'); burst(p.x, p.y + .4, p.z, '#e8dcc0', 12, { speed: 2, boost: .5 }); }
 function hurtFoe(f, dmg, type, big) {
   if (f.dead) return; if (f.k === 'dummy') { f.wob = 1; sound.fx('hit'); floatNum(f, Math.round(dmg)); if (type === 'strike') event('hit:dummy'); return; }
   if (f.shield > 0) { if (type === 'strike') { sound.fx('block'); floatNum(f, 'Warded'); return; } f.shield = 0; f.shieldCd = 9; f.st = 'stun'; f.t = 1.6; floatNum(f, 'Broken!', '#ffd070'); sound.fx('crit'); burst(f.x, mid(f), f.z, '#ffd070', 30); }
@@ -240,7 +240,8 @@ function closeCast() { if (!castOpen) return; if (castOpen.lesson) busy--; castO
 const known = () => ORDER.filter(k => S.spells[k] && k !== 'toll'), msg = t => $('castMsg').textContent = t;
 function finishStroke() {
   const pts = stroke; stroke = []; if (pts.length < 5) return; let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (L < 70) return; const o = castOpen;
-  if (o.lesson) { const r = recognise(pts, [o.lesson]); if (r.score > .42) { o.got++; sound.fx(o.lesson === 'toll' ? 'mend' : o.lesson); o.glow = 1; const good = r.score > .82 ? 'Beautiful.' : r.score > .62 ? 'Good.' : 'That\'ll ring.'; if (o.got >= o.need) { msg(good); setTimeout(() => { if (castOpen === o) { closeCast(); o.res(); } }, 650); } else msg(good + ' Once more, from memory'); } else { sound.fx('fizzle'); o.miss = (o.miss || 0) + 1; msg(o.miss > 1 ? 'Follow the moving light, in one stroke' : 'Not quite. One smooth stroke'); } return; }
+  if (o.lesson) { const r = recognise(pts, [o.lesson]); if (r.score > .42 - .1 * Math.min(4, o.miss || 0)) { // each miss makes the tutor kinder, so a lesson can't trap you
+      o.got++; sound.fx(o.lesson === 'toll' ? 'mend' : o.lesson); o.glow = 1; const good = r.score > .82 ? 'Beautiful.' : r.score > .62 ? 'Good.' : 'That\'ll ring.'; if (o.got >= o.need) { msg(good); setTimeout(() => { if (castOpen === o) { closeCast(); o.res(); } }, 650); } else msg(good + ' Once more, from memory'); } else { sound.fx('fizzle'); o.miss = (o.miss || 0) + 1; msg(o.miss > 1 ? 'Follow the moving light, in one stroke' : 'Not quite. One smooth stroke'); } return; }
   const r = recognise(pts, known()); if (r.score < .36) { sound.fx('fizzle'); return msg('It fizzles. Try again'); } if (p.cds[r.id] > 0) { sound.fx('fizzle'); return msg(`${SPELLS[r.id].name} is still ringing`); } closeCast(); cast(r.id, .75 + .65 * r.score); if (r.score > .85) floatNum({ x: p.x, y: p.y, z: p.z, d: {} }, 'Clear as a bell', SPELLS[r.id].color);
 }
 ink.addEventListener('pointerdown', e => { if (!castOpen) return; if (castOpen.lesson && castOpen.got >= castOpen.need) return; try { ink.setPointerCapture(e.pointerId); } catch {} stroke = [[e.clientX, e.clientY]]; stroke.id = e.pointerId; inkT = 0; e.preventDefault(); });
@@ -331,7 +332,7 @@ function tickHud() {
 }
 let last = 0, slowN = 0, frames = 0, hushT = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const raw = Math.min(.05, (now - last) / 1000 || .016), real = now - last; last = now; if (document.hidden) return; step1(raw); post.render(scene, cam);
+  requestAnimationFrame(frame); const raw = Math.min(.05, (now - last) / 1000 || .016), real = now - last; last = now; if (document.hidden) return; step1(raw); post.render(scene, cam); if (castOpen) drawInk();
   if (mode === 'play' && real < 200) { frames++; slowN = lerp(slowN, real, .04); if (frames > 100 && slowN > 25 && tier < TIERS.length - 1) { tier++; frames = 0; if (tier === 3) { world.sun.shadow.mapSize.set(1024, 1024); world.sun.shadow.map?.dispose(); world.sun.shadow.map = null; world.grass.count = Math.min(world.grass.count, 3500); } if (tier === 4) post.on = false; resize(); } }
 }
 function step1(raw) {

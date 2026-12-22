@@ -1,5 +1,5 @@
 // Offline play for the installed game. Bump VERSION when shipping changes.
-const VERSION = 'hollowbell-v1';
+const VERSION = 'hollowbell-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'vendor/three.js', ...['game', 'gfx', 'world', 'actors', 'story', 'glyphs', 'audio'].map(f => `js/${f}.js`),
   'fonts/alegreya-sans-latin-400-normal.woff2', 'fonts/alegreya-sans-latin-700-normal.woff2', 'fonts/grenze-gotisch-latin-500-normal.woff2', 'fonts/grenze-gotisch-latin-700-normal.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
