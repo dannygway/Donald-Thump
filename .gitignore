@@ -1,5 +1,2 @@
-# reel renders and source clips (big, regenerable)
-reels/posts/*/
-reels/clips/
-reels/out/
-reels/*.zip
+node_modules/
+.DS_Store
