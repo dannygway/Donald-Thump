@@ -9,7 +9,7 @@ An original world, story, cast, art and score.
 
 ## What's in it
 - **Main story in two acts**: ten chapters across six islands, with a choice at the end of each act
-- **29 side stories**, plus an endless supply of notice-board contracts, a ten-bout duelling league, camps, chests, lost chimes and delves that get deeper every visit
+- **28 side stories**, plus an endless supply of notice-board contracts, a ten-bout duelling league, camps, chests, lost chimes and delves that get deeper every visit
 - **People who know each other.** Friendships, grudges and an old romance move along as you help. Bonds unlock scenes and travelling companions
 - **Seven spells, cast by drawing.** Tap Draw, time slows, draw the glyph in one stroke. A clean stroke hits harder. Tapping a glyph casts a weaker version
 - **Gear, stats and skills.** Staves, hats, coats, gloves, boots and charms in four rarities, all visible on your character. Sell loot, buy gear and temper it. Three skill branches
