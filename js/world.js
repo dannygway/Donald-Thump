@@ -171,7 +171,7 @@ export class World {
     const r = seeded(9); for (let i = 0; i < 34; i++) { const a = r() * 6.283, d = 9 + r() * 10, x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(z) < 3 && x > 0 || Math.abs(x) < 8 && z < 2 || Math.hypot(x + 13, z) < 5) continue; flower(x, z, 1 + r() * 2.2, petals[i % 5], .4 + r() * .5); }
     for (const x of [-3.6, 3.6]) { b.box(2, .7, 15, '#8a6040', { x, z: G }); b.box(1.8, .1, 14.8, '#4a3428', { x, y: .7, z: G }); this.boxCol(X + x, Z + G, 2, 15, 0, 1); for (let i = 0; i < 7; i++) { b.push(0, .7, 0); flower(x, G - 6 + i * 2, .7 + r(), petals[(i + 2) % 5], .4); b.pop(); } }
     this.out.add(b.mesh(), g.mesh(mats.glow, false, false)); this.bellStand(0, X - 14, Z, Math.PI / 2);
-    this.rubble = [this.rock('garden0', -41.5, 14, 2), this.rock('garden1', X - 8.6, Z + 1.2, 1.7)];
+    this.rubble = [this.rock('garden0', -41.5, 14, 2), this.rock('garden1', X + 3, Z + 16, 1.5)];
   }
   rock(id, x, z, s, parent = this.out) { const b = new Build(Math.floor(x + 99)), n = this.height(x, z); for (let i = 0; i < 7; i++) b.ball(s * (.5 + b.r() * .35), i % 2 ? '#8c8078' : '#75706c', { x: (b.r() - .5) * s * .8, y: s * (.3 + b.r() * .7), z: (i - 3) * s * .55, sy: .85, d: 1, jit: .12 }); const m = b.mesh(); m.position.set(x, n, z); parent.add(m); return { id, x, z, m, y: n, col: this.boxCol(x, z, s * 1.7, s * 4.6, 0, 3), gone: false }; }
   woodland() {
