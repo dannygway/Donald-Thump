@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hollowbell</title>
-<meta name="claude:search" content="Hollowbell is a 3D magic-school role-playing game for phones. You explore a tidal island, learn spells by drawing glyphs with a finger, fight creatures made of felt and silence, and ring lost bells that bring colour and music back. Third-person adventure with a main story, side quests, boss fights and a live synthesised soundtrack.">
+<meta name="claude:search" content="Hollowbell is a 3D magic-school role-playing game for phones. You explore an archipelago on foot and by besom, learn spells by drawing glyphs with a finger, fight creatures made of felt and silence, and ring lost bells that bring colour and music back. Third-person adventure with a main story, side quests, boss fights and a live synthesised soundtrack.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="A magic-school adventure on a tidal island. Draw glyphs to cast, ring the lost bells, bring the music back.">
 <meta name="theme-color" content="#16283a">
@@ -22,17 +22,21 @@
 <div id="bars" aria-hidden="true"><i></i><i></i></div>
 
 <div id="hud" hidden>
-  <div id="vitals"><div id="hpring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle id="xparc" cx="32" cy="32" r="28" pathLength="100"/></svg><b id="lvl">1</b></div><div id="hpbox"><div id="hpbar"><i id="hplag"></i><i id="hp"></i></div><p id="objective"></p></div></div>
+  <div id="vitals"><div id="hpring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle id="xparc" cx="32" cy="32" r="28" pathLength="100"/></svg><b id="lvl">1</b></div><div id="hpbox"><div id="hpbar"><i id="hplag"></i><i id="hp"></i></div><span id="brass" class="br">0</span><p id="objective"></p></div></div>
   <button id="menuBtn" aria-label="Open journal"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.500 6-1.500 8 .5 2-2 5-2 8-.5v14c-3-1.500-6-1.500-8 .5-2-2-5-2-8-.5zM12 5.500v14"/></svg><i id="dot" hidden></i></button>
   <div id="boss" hidden><span></span><div><i></i></div></div>
   <div id="marker"><svg viewBox="0 0 24 24"><path d="M12 2l7 10-7 10-7-10z"/></svg><span></span></div>
   <div id="floats" aria-hidden="true"></div>
   <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="loot" aria-live="polite"></div>
   <button id="prompt" hidden></button>
+  <button id="bFly" hidden aria-label="Take off or land"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M10 14l-7 1 2 2-2 4 4-2 2 2 1-7M6 18l3-3"/></svg><span></span></button>
   <div id="pad">
     <button id="bStrike" aria-label="Strike"><svg viewBox="0 0 24 24"><path d="M8 2v7a4 4 0 0 0 8 0V2M12 13v9"/></svg><span>Strike</span></button>
     <button id="bDraw" aria-label="Draw a spell"><svg viewBox="0 0 24 24"><path d="M4 18c3-9 6 3 9-4s-3-9-5-5 6 7 12-3"/></svg><span>Draw</span></button>
     <button id="bDodge" aria-label="Dodge"><svg viewBox="0 0 24 24"><path d="M3 12h13M11 6l6 6-6 6M21 5v14"/></svg><span>Dodge</span></button>
+    <button id="bUp" aria-label="Rise"><svg viewBox="0 0 24 24"><path d="M5 15l7-8 7 8"/></svg><span>Rise</span></button>
+    <button id="bDn" aria-label="Dip"><svg viewBox="0 0 24 24"><path d="M5 9l7 8 7-8"/></svg><span>Dip</span></button>
   </div>
 </div>
 
@@ -42,9 +46,10 @@
 <div id="talk" hidden role="dialog" aria-live="polite"><b></b><p></p><div id="opts"></div><i class="next"></i></div>
 
 <section id="journal" hidden aria-label="Journal">
-  <nav><button data-tab="quests" class="on">Quests</button><button data-tab="spells">Spells</button><button data-tab="map">Map</button><button data-tab="you">You</button><button id="closeJ" aria-label="Close journal">Close</button></nav>
+  <nav><button data-tab="quests" class="on">Quests</button><button data-tab="gear">Gear</button><button data-tab="spells">Magic</button><button data-tab="people">People</button><button data-tab="map">Map</button><button data-tab="you">You</button></nav><button id="closeJ" aria-label="Close journal">Close</button>
   <div id="page"></div>
 </section>
+<section id="panel" hidden aria-label="Trade"><button id="panelX">Done</button><div id="panelBody"></div></section>
 
 <section id="title">
   <div id="logo"><h1>Hollowbell</h1><p>Something is eating the sound. Learn to ring it back.</p></div>

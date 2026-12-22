@@ -37,6 +37,13 @@ const TR = {
   cliff:   { bpm: 112, root: 52, ch: ['i', 'III', 'VII', 'IV', 'i', 'VI', 'VII', 'v'], harp: 'sixteen', pad: .7, drums: 'pulse', bass: .7, choir: .3 },
   hall:    { bpm: 72, root: 50, ch: ['i', 'VI', 'III', 'VII', 'i', 'iv', 'VI', 'V'], tune: 1, harp: 'roll', pad: .7, drums: 0, bass: .3, choir: .4 },
   under:   { bpm: 66, root: 43, ch: ['i', 'i', 'N', 'N', 'i', 'VI', 'iv', 'N'], harp: 'drip', pad: .9, drums: 'heart', bass: .6, choir: .6 },
+  cinder:  { bpm: 92, root: 45, ch: ['i', 'i', 'VI', 'VII', 'i', 'iv', 'VI', 'v'], harp: 'arp', pad: .6, drums: 'anvil', bass: .9, reed: .4, choir: .3, air: [[0, 0, 6], [8, 3, 4], [14, 5, 2], [16, 7, 10], [32, 8, 6], [40, 7, 4], [46, 5, 2], [48, 3, 12]], inst: 'reed' },
+  marsh:   { bpm: 63, root: 43, ch: ['i', 'iv', 'i', 'VI', 'i', 'N', 'iv', 'v'], harp: 'drip', pad: .9, drums: 'heart', bass: .5, choir: .45, air: [[4, 12, 8], [20, 15, 6], [28, 14, 4], [36, 10, 14]], inst: 'reed' },
+  snow:    { bpm: 84, root: 52, ch: ['VI', 'III', 'VII', 'i', 'VI', 'III', 'iv', 'VII'], harp: 'roll', pad: .9, drums: 'soft', bass: .45, choir: .7, air: [[0, 19, 6], [8, 22, 4], [16, 24, 12], [32, 19, 6], [40, 17, 4], [48, 15, 12]], inst: 'bell' },
+  dunes:   { bpm: 100, root: 50, ch: ['i', 'N', 'i', 'VII', 'i', 'N', 'iv', 'i'], harp: 'jig', pad: .55, drums: 'dune', bass: .75, choir: .35, air: [[0, 12, 3], [3, 13, 3], [6, 12, 2], [8, 10, 3], [11, 8, 5], [16, 7, 10], [32, 7, 3], [35, 8, 3], [38, 10, 2], [40, 13, 4], [44, 12, 12]], inst: 'reed' },
+  still:   { bpm: 54, root: 41, ch: ['i', 'i', 'N', 'i', 'i', 'VI', 'N', 'i'], harp: 0, pad: 1, drums: 0, bass: .3, choir: .8 },
+  delve:   { bpm: 74, root: 45, ch: ['i', 'N', 'i', 'iv', 'i', 'N', 'VI', 'V'], harp: 'drip', pad: .8, drums: 'heart', bass: .8, choir: .4 },
+  fly:     { bpm: 126, root: 50, ch: ['VI', 'VII', 'i', 'III', 'VI', 'VII', 'I', 'I'], tune: 1, harp: 'sixteen', pad: .9, drums: 'pulse', bass: .9, choir: .7, reed: .5 },
   fight:   { bpm: 138, root: 50, ch: ['i', 'VI', 'III', 'VII', 'i', 'VI', 'iv', 'V'], hook: 1, harp: 'sixteen', pad: .5, drums: 'bang', bass: 1.1, choir: .5, combat: 1 },
   boss:    { bpm: 150, root: 48, ch: ['i', 'i', 'VI', 'VII', 'i', 'N', 'iv', 'V'], hook: 1, harp: 'sixteen', pad: .5, drums: 'huge', bass: 1.25, choir: 1, combat: 1, stab: 1 },
   final:   { bpm: 156, root: 50, ch: ['i', 'VI', 'III', 'VII', 'i', 'iv', 'VI', 'V'], hook: 1, tune: 1, harp: 'sixteen', pad: .7, drums: 'huge', bass: 1.25, choir: 1.1, combat: 1, stab: 1 },
@@ -125,11 +132,14 @@ export class Sound {
       case 'soft': if (q === 0 || q === 7) D('kick', .45); if (q === 8) D('snare', .2, .85); if (q % 4 === 2) D('hat', .16, 1, .25); break;
       case 'heart': if (q === 0) D('taiko', .5, .7); if (q === 3) D('taiko', .3, .65); break;
       case 'pulse': if (q % 4 === 0) D('kick', .45); if (q % 4 === 2) D('hat', .24, 1, .2); if (q === 12) D('snare', .2); break;
+      case 'anvil': if (q === 0 || q === 8) D('taiko', .55, .75); if (q === 6) D('taiko', .3, 1.1, -.3); if (q === 4 || q === 12) { D('snare', .22, 1.7, .3); this.note('bell', root + 36, L.drums, t, { vol: .1, dur: .12, rel: .1 }); } if (q % 4 === 2) D('hat', .14, .8, -.2); break;
+      case 'dune': if ([0, 6, 10].includes(q)) D('taiko', q ? .28 : .5, q ? 1.5 : 1); if ([3, 7, 12, 14].includes(q)) D('snare', .1, 2.1, .3); if (q % 2 === 0) D('hat', q % 4 === 2 ? .22 : .1, 1.4, -.25); break;
       case 'bang': if (q % 4 === 0) { D('kick', .85); pumpDuck(.45); } if (q === 4 || q === 12) D('snare', .5); if (q % 2 === 0) D('hat', q % 4 === 2 ? .38 : .16, 1, .25); if ([3, 6, 11].includes(q)) D('taiko', .32, 1.4, -.35); if (fill) D('snare', .2 + (q - 12) * .1, 1.15); break;
       case 'huge': if ([0, 4, 8, 12].includes(q) || (bar % 2 && q === 14)) { D('kick', .95); pumpDuck(.4); } if (q === 4 || q === 12) { D('snare', .6, .9); } D('hat', q % 4 === 2 ? .36 : .12, 1.05, q % 2 ? .35 : -.35); if ([0, 3, 6, 10, 13].includes(q)) D('taiko', .5, q === 0 ? .8 : 1.15, q % 2 ? .4 : -.4); if (fill) { D('taiko', .5, 1.7 - (q - 12) * .2); D('snare', .3, 1.2); } break;
     }
     // melody lines
     if (k.tune) for (const [st, n, len] of k.whole ? [...TUNE, LAST] : TUNE) if (st === s) { this.note('bell', root + 12 + n, L.bells, t, { vol: k.combat ? .22 : .3 }); this.hit('reed', L.lead, t, { rate: 2 ** ((root + n - 62) / 12), loop: true, att: .05, vol: .07, dur: len * six * .85, rel: .15 }); }
+    if (k.air) for (const [st, n, len] of k.air) if (st === s % 64) { if (k.inst === 'bell') this.note('bell', root + n, L.bells, t, { vol: .24 }); else this.hit('reed', L.lead, t, { rate: 2 ** ((root + n - 62) / 12), loop: true, att: .06, vol: .1, dur: len * six * .85, rel: .2 }); }
     if (k.hook) for (const [st, n, len] of HOOK) if (st === s % 64) { this.hit('reed', L.lead, t, { rate: 2 ** ((root + n - 62) / 12), loop: true, att: .012, vol: .17, dur: len * six * .8, rel: .06, pan: .12 }); if (s >= 64) this.note('bell', root + 12 + n, L.bells, t, { vol: .2, pan: -.2 }); }
     if (k.reed && (bar % 4 < 2 || bar === 7) && [0, 6, 8, 12].includes(q)) this.hit('reed', L.reed, t, { rate: 2 ** ((N([2, 3, 4, 1][[0, 6, 8, 12].indexOf(q)], 0) - 62) / 12), loop: true, att: .03, vol: .07, dur: six * (q ? 2 : 5), rel: .1 });
     if (k.stab && q === 0 && bar % 2 === 0) this.note('bell', root - 2 + ch[0], L.bells, t, { vol: .5 });
@@ -185,10 +195,21 @@ export class Sound {
       case 'crack': this.hit('great', S, t, { vol: 1, rate: .97 }); for (let j = 0; j < 7; j++) nz('bandpass', 1800 + R() * 3000, 500, .12, .5, { t: .6 + j * .06 * R() * 2, q: 2 }); this.env('sawtooth', 160, 28, 2.4, .35, { t: .6 }); nz('lowpass', 1500, 60, 2.6, .8, { t: .6 }); break;
       case 'toll': this.hit('great', S, t, { vol: 1.1, rate: 2 ** (a / 12) }); this.hit('taiko', S, t, { vol: .7, rate: .6 }); break;
       case 'ice': nz('highpass', 3000, 7000, .25, .25); this.note('bell', this.tone(2, 3) - 12, S, t, { vol: .25 }); break;
+      case 'coin': this.note('bell', this.tone(6 + (R() * 3 | 0), 2), S, t, { vol: .13, dur: .12, rel: .15 }); nz('highpass', 6000, 9000, .05, .08); break;
+      case 'loot': [0, 2, 4, 6].slice(0, 2 + a).forEach((i, j) => this.note('harp', this.tone(i + 2, 2), S, t + j * .06, { vol: .3 })); if (a > 1) this.note('bell', this.tone(4, 2), S, t + .2, { vol: .3 }); break;
+      case 'chest': this.env('sawtooth', 90, 190, .4, .1); nz('bandpass', 700, 300, .3, .2, { q: 3 }); [0, 2, 4, 7].forEach((i, j) => this.note('bell', this.tone(i, 1), S, t + .25 + j * .08, { vol: .26 })); break;
+      case 'smash': for (let j = 0; j < 4; j++) nz('bandpass', 500 + R() * 1500, 200, .12, .45, { t: j * .025, q: 1.5 }); this.hit('snare', S, t, { vol: .4, rate: .7 }); this.env('sine', 160, 60, .12, .3); break;
+      case 'land': { const v = Math.min(1, a / 14); nz('lowpass', 500, 90, .18, .2 + v * .5); this.env('sine', 110, 45, .15, .2 + v * .4); break; }
+      case 'splash': nz('lowpass', 2600, 300, .7, .7); nz('highpass', 1800, 4200, .4, .2, { t: .06 }); this.env('sine', 180, 60, .2, .3); break;
+      case 'whoosh': nz('bandpass', 260, 1900, .6, .5, { q: .8 }); this.note('choir', this.tone(2, 1), S, t, { loop: true, vol: .2, att: .15, dur: .4, rel: .6 }); break;
+      case 'anvil': [0, .16, .32].forEach((q, j) => { this.note('bell', 86, S, t + q, { vol: .2 + j * .08, dur: .2, rel: .3 }); nz('highpass', 3500, 6000, .05, .2, { t: q }); }); break;
+      case 'equip': nz('bandpass', 1400, 500, .18, .25, { q: 1.4 }); this.note('harp', this.tone(2, 1), S, t, { vol: .2, dur: .3 }); break;
       case 'purr': for (let j = 0; j < 14; j++) this.env('triangle', 52, 40, .05, .35, { t: j * .055 }); break;
       case 'meow': this.env('triangle', 620, 900, .16, .12, { att: .04 }); this.env('triangle', 900, 520, .3, .12, { t: .14 }); break;
     }
   }
+  // wind in your ears while you fly
+  setFly(v) { if (!this.ok) return; const n = performance.now(); if (n - (this.fl || 0) < 200) return; this.fl = n; this.amb.wind.gain.setTargetAtTime(.05 + v * .3, this.ctx.currentTime, .25); }
   // Speech: short pitched syllables, tuned to the current chord, one timbre per person
   voice(v, i) { if (!this.ok || this.ctx.state !== 'running') return; const t = this.ctx.currentTime, m = v.p + [0, 3, 7, 5, 2][(i * 7 + (R() * 2 | 0)) % 5]; const inst = v.i || 'reed'; if (inst === 'reed') this.hit('reed', this.sfx, t, { rate: 2 ** ((m - 62) / 12), loop: true, att: .012, vol: .09, dur: .05, rel: .05 }); else this.note(inst, m, this.sfx, t, { vol: inst === 'choir' ? .22 : .16, dur: .08, rel: .08, loop: inst === 'choir', att: .01 }); }
 }
